@@ -31,11 +31,35 @@
 #include <string>
 #include <vector>
 
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+
 #include "services/Store.h"
 
 using namespace std;
 
 static Store store; // the one Store for the whole program
+
+static void clearScreen() {
+#ifdef _WIN32
+    HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
+    CONSOLE_SCREEN_BUFFER_INFO info;
+    if (output != INVALID_HANDLE_VALUE && GetConsoleScreenBufferInfo(output, &info)) {
+        const DWORD cells = static_cast<DWORD>(info.dwSize.X) * info.dwSize.Y;
+        DWORD written;
+        const COORD home = {0, 0};
+        FillConsoleOutputCharacterA(output, ' ', cells, home, &written);
+        FillConsoleOutputAttribute(output, info.wAttributes, cells, home, &written);
+        SetConsoleCursorPosition(output, home);
+        return;
+    }
+#endif
+    cout << "\033[2J\033[H" << flush;
+}
 
 static void showMenu() {
     cout << "\n========== Online Store Orders ==========\n";
@@ -57,6 +81,7 @@ static void showMenu() {
     cout << "16. Create delivery trip (NEW in Phase 3c)\n";
     cout << "17. Complete delivery trip (NEW in Phase 3c)\n";
     cout << "18. Show delivery trips (NEW in Phase 3c)\n";
+    cout << "19. Clear screen\n";
     cout << "0. Exit\n";
     cout << "Enter choice: ";
 }
@@ -345,8 +370,12 @@ int main() {
             }
         }
 
+        else if (choice == 19) {
+            clearScreen();
+        }
+
         else {
-            cout << "Wrong choice. Try 0-18.\n";
+            cout << "Wrong choice. Try 0-19.\n";
         }
     }
     return 0;
