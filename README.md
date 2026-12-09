@@ -346,3 +346,14 @@ Potential improvements include balanced indexes, transactional persistence and b
   Riphah International University, Faculty of Computing<br />
   Supervisor: Sir Moeed Ahmed
 </p>
+
+---
+
+## 📜 License
+
+This project is released under the **[MIT License](LICENSE)**.
+
+You are welcome to use, copy, modify and share this project — **but credit is
+required**: the copyright notice **"Copyright (c) 2026 Abdul Rafay Awan"** and the
+license notice must be included in all copies or substantial portions of the
+software. Please also link back to this repository when you build on it.
